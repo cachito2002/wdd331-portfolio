@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Path Demo</title>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="motion-path.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <a href="../../index.html">&larr; Home</a>
+    </nav>
+    <main class="demo">
+      <h1>Motion Path</h1>
+      <p>
+        A paper airplane follows a curved path using <code>offset-path</code>.
+      </p>
+
+      <div class="flight">
+        <svg
+          class="route"
+          width="400"
+          height="200"
+          viewBox="0 0 400 200"
+          aria-hidden="true"
+        >
+          <path
+            d="M 20 160 C 120 20, 280 20, 380 160"
+            fill="none"
+            stroke="currentColor"
+            stroke-dasharray="6 6"
+          />
+        </svg>
+        <span class="plane" aria-hidden="true">✈</span>
+      </div>
+    </main>
+  </body>
+</html>
