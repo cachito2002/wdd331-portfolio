@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SVG Animation Demo</title>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="svg-animation.css" />
+  </head>
+  <body>
+    <main class="demo">
+      <h1>SVG Animation</h1>
+
+      <!-- 1. One-shot: draw-on checkmark -->
+      <section class="demo-card">
+        <h2>Draw-On (one-shot)</h2>
+        <svg
+          class="check"
+          viewBox="0 0 100 100"
+          width="120"
+          height="120"
+          aria-hidden="true"
+        >
+          <circle class="draw-path" cx="50" cy="50" r="40" />
+          <path class="draw-path" d="M30 52 L44 66 L72 36" />
+        </svg>
+      </section>
+
+      <!-- 2. Loop: rotation with the transform-box fix -->
+      <section class="demo-card">
+        <h2>Rotate (loop)</h2>
+        <svg
+          class="stage"
+          viewBox="0 0 200 100"
+          width="200"
+          height="100"
+          aria-hidden="true"
+        >
+          <rect class="spinner" x="140" y="30" width="40" height="40" rx="6" />
+        </svg>
+      </section>
+
+      <!-- 3. Loop: pulse from its own center -->
+      <section class="demo-card">
+        <h2>Pulse (loop)</h2>
+        <svg
+          class="stage"
+          viewBox="0 0 200 100"
+          width="200"
+          height="100"
+          aria-hidden="true"
+        >
+          <circle class="pulse-dot" cx="40" cy="50" r="14" />
+        </svg>
+      </section>
+    </main>
+
+    <script>
+      // Measure each path and hand the length to CSS
+      document.querySelectorAll(".draw-path").forEach((path) => {
+        const length = path.getTotalLength();
+        path.style.setProperty("--length", length);
+      });
+    </script>
+  </body>
+</html>
