@@ -1,0 +1,80 @@
+/* ---------- Layout ---------- */
+.demo {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+.demo-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.stage {
+  border: 1px dashed var(--color-border-strong); /* shows the SVG's edges */
+}
+
+/* ---------- Shapes: final, visible state (everyone) ---------- */
+.draw-path {
+  fill: none;
+  stroke: var(--verification);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spinner {
+  fill: var(--color-accent);
+}
+
+.pulse-dot {
+  fill: var(--verification);
+}
+
+/* ---------- Motion: only if the user is OK with it ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Draw-on: one-shot */
+  .draw-path {
+    stroke-dasharray: var(--length); /* one dash as long as the path */
+    stroke-dashoffset: var(--length); /* slide it fully out of view */
+    animation: draw 1.2s ease-out infinite; /* forwards = stay drawn */
+  }
+
+  /* 2. Rotate: loop */
+  .spinner {
+    transform-box: fill-box; /* THE FIX: measure from the square itself */
+    transform-origin: center;
+    animation: spin 0.05s linear infinite;
+  }
+
+  /* 3. Pulse: loop that reverses smoothly */
+  .pulse-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 0.05s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+}
