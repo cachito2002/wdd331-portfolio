@@ -1,0 +1,60 @@
+/* BYUI BRAND COLORS */
+:root {
+  --byui-brand-blue: rgb(0, 110, 182);
+  --byui-brand-black: rgb(0, 0, 0);
+  --byui-brand-white: rgb(255, 255, 255);
+
+  --byui-accent-blue: rgb(33, 68, 145);
+  --byui-accent-lightblue: rgb(79, 154, 207);
+  --byui-accent-xlightblue: rgb(160, 212, 237);
+  --byui-accent-gray: rgb(148, 148, 148);
+}
+
+[hidden] {
+  display: none;
+}
+
+body {
+  color: var(--byui-brand-black);
+  background-color: var(--byui-brand-white);
+  margin: auto;
+  padding: none;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+header img {
+  width: var(--icon-size-lg);
+}
+
+.top-page-nav,
+.bottom-page-nav {
+  display: flex;
+}
+
+.top-page-nav {
+  justify-content: end;
+  background-color: var(--byui-brand-blue);
+
+  a {
+    color: var(--byui-brand-white);
+  }
+}
+.logo-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+.bottom-page-nav {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
