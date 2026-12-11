@@ -5,6 +5,10 @@
   --spacing-lg: 36px;
   --spacing-xl: 46px;
 
+  /* ASPECT RATIO */
+  --widescreen: 16/9;
+  --natural-picture: 3/2;
+
   /* FONT SIZE */
   --font-size-xs: 10.24px;
   --font-size-sm: 12.8px;

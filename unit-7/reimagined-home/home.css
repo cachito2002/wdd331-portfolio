@@ -8,17 +8,23 @@
   --byui-accent-lightblue: rgb(79, 154, 207);
   --byui-accent-xlightblue: rgb(160, 212, 237);
   --byui-accent-gray: rgb(148, 148, 148);
+  --byui-other-gray: #f5f5f5;
 }
 
 [hidden] {
   display: none;
 }
 
+body,
+main {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
 body {
   color: var(--byui-brand-black);
   background-color: var(--byui-brand-white);
-  margin: auto;
-  padding: none;
 }
 
 header {
@@ -33,6 +39,7 @@ header img {
 .top-page-nav,
 .bottom-page-nav {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .top-page-nav {
@@ -43,10 +50,12 @@ header img {
     color: var(--byui-brand-white);
   }
 }
+
 .logo-nav {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
+  flex-wrap: wrap;
 }
 .bottom-page-nav {
   justify-content: space-between;
@@ -54,7 +63,95 @@ header img {
   gap: var(--spacing-md);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+.hero-img {
+  display: grid;
+
+  img {
+    grid-area: 1/1;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 16/6;
+    filter: grayscale(85%);
+  }
+  h1 {
+    grid-area: 1/1;
+    align-self: center;
+    justify-self: center;
+    margin-top: 0;
+    text-shadow: none;
+    z-index: 1;
+    color: var(--byui-brand-white);
+  }
+}
+
+.category-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: var(--spacing-lg);
+  background-color: var(--byui-other-gray);
+  margin: auto;
+  padding: 0;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: var(--spacing-lg);
+    gap: calc(var(--spacing-lg) * 2);
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--byui-brand-blue);
+  }
+
+  .icon {
+    width: var(--icon-size-lg);
+    height: var(--icon-size-lg);
+    color: var(--byui-brand-blue);
+  }
+}
+
+/* ACTIVITIES */
+.byui-activities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: auto;
+  margin-top: calc(var(--spacing-lg) * 2);
+  padding: var(--spacing-lg);
+  gap: var(--spacing-lg);
+
+  .activities {
+    display: grid;
+  }
+
+  .description {
+    grid-area: 2/1;
+    z-index: 1;
+    align-self: end;
+    justify-self: start;
+    padding: var(--spacing-md);
+    background: var(--byui-accent-lightblue);
+    color: var(--byui-brand-white);
+    margin: var(--spacing-md);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    grid-area: 2/1;
+    aspect-ratio: var(--natural-picture);
+    filter: grayscale(85%);
+    transition: 1s;
+  }
+}
+
+.activities:hover img {
+  box-shadow: var(--shadow-lg);
+  filter: grayscale(0%);
 }
