@@ -1,5 +1,6 @@
 :root {
   /* SPACING */
+  --spacing-xs: 6px;
   --spacing-sm: 12px;
   --spacing-md: 24px;
   --spacing-lg: 36px;
@@ -7,7 +8,9 @@
 
   /* ASPECT RATIO */
   --widescreen: 16/9;
+  --sm-widescreen: 16/6;
   --natural-picture: 3/2;
+  /* --card-rectangle: */
 
   /* FONT SIZE */
   --font-size-xs: 10.24px;
